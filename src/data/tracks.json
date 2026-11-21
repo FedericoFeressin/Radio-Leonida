@@ -2558,6 +2558,23 @@
     "confirmedAt": "2026-11-19"
   },
   {
+    "id": "t-gs-flash-fm-67",
+    "title": "Flower In A Hurricane",
+    "artist": "Justice",
+    "album": null,
+    "year": null,
+    "stationId": "flash-fm",
+    "genre": "Pop",
+    "status": "press-reported",
+    "sourceIds": ["yt-flower-in-a-hurricane"],
+    "artwork": {
+      "kind": "gradient",
+      "token": "cyan"
+    },
+    "confirmedBy": "https://www.gamespot.com/articles/all-gta-6-radio-stations-and-songs/",
+    "confirmedAt": "2026-11-19"
+  },
+  {
     "id": "t-gs-emotion-98-3-1",
     "title": "Coming Around Again",
     "artist": "Carly Simon",
