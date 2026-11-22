@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { Header } from "@/components/layout/Header";
 import { PlayerProvider } from "@/components/player/PlayerProvider";
 import "./globals.css";
+import "bootstrap-icons/font/bootstrap-icons.css";
 
 export const metadata: Metadata = {
   title: "Radio Leonida · GTA VI",

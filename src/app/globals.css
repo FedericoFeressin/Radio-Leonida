@@ -3417,3 +3417,185 @@ p {
     scroll-behavior: auto !important;
   }
 }
+
+/* Bootstrap Icons */
+.bi {
+  display: inline-block;
+  flex: 0 0 auto;
+  line-height: 1;
+  vertical-align: -0.1em;
+}
+
+.icon.bi {
+  display: inline-grid;
+  place-items: center;
+  font-size: 1.15rem;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.nav-link .bi {
+  font-size: 0.88rem;
+}
+
+.frequency {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.station-card__genre {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.station-card__genre .bi,
+.host-chip .bi {
+  font-size: 0.82rem;
+}
+
+.track-row__art .bi {
+  font-size: 1.3rem;
+}
+
+.track-row__action-icon {
+  font-size: 0.9rem;
+}
+
+.queue-add-button .bi {
+  font-size: 0.8rem;
+}
+
+.favorite-button .bi {
+  font-size: 1rem;
+}
+
+.track-row__station {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.track-row__station .bi {
+  color: var(--cyan);
+  font-size: 0.82rem;
+}
+
+.modal__art .bi {
+  font-size: clamp(3rem, 12vw, 5rem);
+}
+
+.modal__facts dt {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.modal__facts dt .bi {
+  color: var(--cyan);
+}
+
+.now-playing__station {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+@media (max-width: 760px) {
+  .nav-link {
+    gap: 4px;
+    padding-inline: 8px;
+    font-size: 0.75rem;
+  }
+
+  .main-nav {
+    scrollbar-width: none;
+  }
+
+  .main-nav::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (max-width: 360px) {
+  .hero h1 {
+    font-size: clamp(2rem, 9.5vw, 2.55rem);
+    letter-spacing: -0.065em;
+  }
+
+  .player-bar__inner {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px;
+  }
+
+  .player-track {
+    min-width: 0;
+    gap: 4px;
+  }
+
+  .player-track .track-art {
+    width: 40px;
+    height: 40px;
+  }
+
+  .player-track__text {
+    flex: 1;
+  }
+
+  .player-track__text strong {
+    font-size: 0.7rem;
+  }
+
+  .player-track__text span {
+    display: none;
+  }
+
+  .player-track__queue,
+  .player-track__expand {
+    flex-basis: 26px;
+    width: 26px;
+    height: 26px;
+  }
+
+  .player-controls {
+    gap: 1px;
+  }
+
+  .player-center .icon-button {
+    width: 25px;
+    height: 25px;
+  }
+
+  .player-center .play-button {
+    width: 36px;
+    height: 36px;
+  }
+
+  .nav-link {
+    gap: 4px;
+    padding-inline: 8px;
+  }
+
+  .main-nav {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2px;
+    overflow: visible;
+  }
+
+  .nav-link {
+    justify-content: center;
+    gap: 3px;
+    padding-inline: 2px;
+    font-size: 0.64rem;
+  }
+
+  .nav-link .bi {
+    display: none;
+  }
+}

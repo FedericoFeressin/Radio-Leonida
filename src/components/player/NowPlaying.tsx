@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import type { CSSProperties } from "react";
+import { BootstrapIcon } from "@/components/common/BootstrapIcon";
 import { Glyph } from "@/components/common/Glyph";
 import { usePlayer } from "@/components/player/PlayerProvider";
 import { getStation, getTrack } from "@/lib/catalog";
@@ -35,7 +36,7 @@ export function NowPlaying() {
         <h2>La señal está esperando</h2>
         <p>Elige una emisora y pon a Leonida a sonar. Nada arranca solo.</p>
         <Link className="button button--primary" href="/emisoras">
-          Explorar emisoras →
+          <BootstrapIcon name="broadcast" /> Explorar emisoras
         </Link>
       </section>
     );
@@ -54,7 +55,7 @@ export function NowPlaying() {
             <span className="live-dot" aria-hidden="true" />
             {LABELS[state.playback] ?? state.playback}
           </span>
-          {station && <span className="now-playing__station">{station.name}</span>}
+          {station && <span className="now-playing__station"><BootstrapIcon name="broadcast" /> {station.name}</span>}
         </div>
         <h2>{track.title}</h2>
         <p className="now-playing__artist">{track.artist}</p>
@@ -69,7 +70,7 @@ export function NowPlaying() {
 
         <div className="now-playing__controls">
           <button type="button" className="icon-button" onClick={prev} aria-label="Anterior">
-            ◀◀
+            <BootstrapIcon name="skip-start-fill" />
           </button>
           <button
             type="button"
@@ -77,10 +78,10 @@ export function NowPlaying() {
             onClick={toggle}
             aria-label={state.playback === "playing" ? "Pausar" : "Reproducir"}
           >
-            {state.playback === "playing" ? "❚❚" : "▶"}
+            <BootstrapIcon name={state.playback === "playing" ? "pause-fill" : "play-fill"} />
           </button>
           <button type="button" className="icon-button" onClick={next} aria-label="Siguiente">
-            ▶▶
+            <BootstrapIcon name="skip-end-fill" />
           </button>
         </div>
         {state.error && <p className="now-playing__error">{state.error}</p>}

@@ -3,6 +3,7 @@
 import { motion } from "motion/react";
 import Link from "next/link";
 import type { CSSProperties } from "react";
+import { BootstrapIcon } from "@/components/common/BootstrapIcon";
 import { ConfirmBadge } from "@/components/common/ConfirmBadge";
 import { Glyph } from "@/components/common/Glyph";
 import { usePlayer } from "@/components/player/PlayerProvider";
@@ -43,23 +44,25 @@ export function StationCard({ station }: { station: Station }) {
           aria-pressed={isFavorite}
           title={isFavorite ? "Quitar de favoritos" : "Guardar en favoritos"}
         >
-          {isFavorite ? "★" : "☆"}
+          <BootstrapIcon name={isFavorite ? "heart-fill" : "heart"} />
         </button>
       </div>
 
       <div className="station-card__meta">
         <ConfirmBadge status={station.status} compact />
-        {station.frequency && <span className="frequency">{station.frequency} FM</span>}
+        {station.frequency && (
+          <span className="frequency"><BootstrapIcon name="broadcast-pin" /> {station.frequency} FM</span>
+        )}
       </div>
 
       <h3>{station.name}</h3>
-      <p className="station-card__genre">{station.genre}</p>
+      <p className="station-card__genre"><BootstrapIcon name="music-note-list" /> {station.genre}</p>
       <p className="station-card__description">{station.description}</p>
 
       <div className="station-card__hosts">
         {station.hosts.map((host) => (
           <span key={host.name} className="host-chip">
-            {host.name}
+            <BootstrapIcon name="mic-fill" /> {host.name}
             {host.character && <em>{host.character}</em>}
           </span>
         ))}
@@ -72,7 +75,8 @@ export function StationCard({ station }: { station: Station }) {
             className="button button--primary button--small"
             onClick={() => playStation(station.id)}
           >
-            {isActive && state.playback === "playing" ? "● Al aire" : "▶ Sintonizar"}
+            <BootstrapIcon name={isActive && state.playback === "playing" ? "broadcast" : "play-fill"} />
+            {isActive && state.playback === "playing" ? "Al aire" : "Sintonizar"}
           </button>
         ) : firstSource ? (
           <a
@@ -81,7 +85,7 @@ export function StationCard({ station }: { station: Station }) {
             target="_blank"
             rel="noopener noreferrer"
           >
-            ↗ Buscar la primera
+            <><BootstrapIcon name="box-arrow-up-right" /> Buscar la primera</>
           </a>
         ) : station.previewUrl ? (
           <a
@@ -90,11 +94,11 @@ export function StationCard({ station }: { station: Station }) {
             target="_blank"
             rel="noopener noreferrer"
           >
-            ↗ Preview oficial
+            <><BootstrapIcon name="box-arrow-up-right" /> Preview oficial</>
           </a>
         ) : null}
         <Link className="button button--ghost button--small" href={`/emisoras/${station.id}`}>
-          Ver emisora →
+          Ver emisora <BootstrapIcon name="box-arrow-up-right" />
         </Link>
       </div>
 

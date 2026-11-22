@@ -2,14 +2,15 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { BootstrapIcon, type BootstrapIconName } from "@/components/common/BootstrapIcon";
 import { Glyph } from "@/components/common/Glyph";
 
 const LINKS = [
-  { href: "/", label: "Inicio" },
-  { href: "/emisoras", label: "Emisoras" },
-  { href: "/biblioteca", label: "Biblioteca" },
-  { href: "/favoritos", label: "Favoritos" },
-];
+  { href: "/", label: "Inicio", icon: "house-fill" },
+  { href: "/emisoras", label: "Emisoras", icon: "broadcast" },
+  { href: "/biblioteca", label: "Biblioteca", icon: "collection-play" },
+  { href: "/favoritos", label: "Favoritos", icon: "heart-fill" },
+] satisfies { href: string; label: string; icon: BootstrapIconName }[];
 
 export function Header() {
   const pathname = usePathname();
@@ -40,7 +41,7 @@ export function Header() {
               className={`nav-link ${active ? "is-active" : ""}`}
               aria-current={active ? "page" : undefined}
             >
-              {link.label}
+              <BootstrapIcon name={link.icon} /> {link.label}
             </Link>
           );
         })}

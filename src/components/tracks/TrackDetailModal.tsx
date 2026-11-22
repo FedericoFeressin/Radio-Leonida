@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { useEffect } from "react";
+import { BootstrapIcon } from "@/components/common/BootstrapIcon";
 import { ConfirmBadge } from "@/components/common/ConfirmBadge";
-import { Glyph } from "@/components/common/Glyph";
 import { usePlayer } from "@/components/player/PlayerProvider";
 import { useFavorites } from "@/hooks/useFavorites";
 import { getSources, getStation } from "@/lib/catalog";
@@ -62,7 +62,7 @@ export function TrackDetailModal({
             className={`modal__art track-art--${track.artwork?.token ?? "pink"}`}
             aria-hidden="true"
           >
-            <Glyph name={station?.glyph ?? "wave"} />
+            <BootstrapIcon name="vinyl-fill" />
           </div>
 
           <div className="modal__info">
@@ -75,7 +75,7 @@ export function TrackDetailModal({
 
             <dl className="modal__facts">
               <div>
-                <dt>Emisora</dt>
+                <dt><BootstrapIcon name="broadcast" /> Emisora</dt>
                 <dd>
                   {station ? (
                     <Link href={`/emisoras/${station.id}`} onClick={onClose}>
@@ -88,28 +88,28 @@ export function TrackDetailModal({
               </div>
               {track.genre && (
                 <div>
-                  <dt>Género</dt>
+                    <dt><BootstrapIcon name="music-note-list" /> Género</dt>
                   <dd>{track.genre}</dd>
                 </div>
               )}
               {track.album && (
                 <div>
-                  <dt>Álbum</dt>
+                    <dt><BootstrapIcon name="disc-fill" /> Álbum</dt>
                   <dd>{track.album}</dd>
                 </div>
               )}
               {track.year !== null && (
                 <div>
-                  <dt>Año</dt>
+                    <dt><BootstrapIcon name="music-note-beamed" /> Año</dt>
                   <dd>{track.year}</dd>
                 </div>
               )}
               {track.confirmedBy && (
                 <div>
-                  <dt>Confirmación</dt>
+                    <dt><BootstrapIcon name="check-lg" /> Confirmación</dt>
                   <dd>
                     <a href={track.confirmedBy} target="_blank" rel="noopener noreferrer">
-                      Fuente oficial ↗
+                      Fuente oficial <BootstrapIcon name="box-arrow-up-right" />
                     </a>
                   </dd>
                 </div>
@@ -132,7 +132,7 @@ export function TrackDetailModal({
                   onClose();
                 }}
               >
-                {canPlay ? "▶ Reproducir" : "↗ Abrir fuente oficial"}
+                <><BootstrapIcon name={canPlay ? "play-fill" : "box-arrow-up-right"} /> {canPlay ? "Reproducir" : "Abrir fuente oficial"}</>
               </button>
               <button
                 type="button"
@@ -140,7 +140,7 @@ export function TrackDetailModal({
                 onClick={() => toggleTrack(track.id)}
                 aria-pressed={isFavorite}
               >
-                {isFavorite ? "★ En favoritos" : "☆ Guardar"}
+                <><BootstrapIcon name={isFavorite ? "heart-fill" : "heart"} /> {isFavorite ? "En favoritos" : "Guardar"}</>
               </button>
               <button
                 type="button"
@@ -148,7 +148,7 @@ export function TrackDetailModal({
                 onClick={() => addToQueue(track.id, true)}
                 disabled={state.queue.includes(track.id)}
               >
-                {state.queue.includes(track.id) ? "✓ En cola" : "+ Agregar a cola"}
+                <><BootstrapIcon name={state.queue.includes(track.id) ? "check-lg" : "plus-lg"} /> {state.queue.includes(track.id) ? "En cola" : "Agregar a cola"}</>
               </button>
             </div>
           </div>

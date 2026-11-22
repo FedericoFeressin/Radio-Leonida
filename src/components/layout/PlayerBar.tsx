@@ -1,7 +1,8 @@
 "use client";
 
-import type { CSSProperties, ReactNode, RefObject } from "react";
+import type { CSSProperties, RefObject } from "react";
 import { useCallback, useEffect, useState } from "react";
+import { BootstrapIcon, type BootstrapIconName } from "@/components/common/BootstrapIcon";
 import { Glyph } from "@/components/common/Glyph";
 import { usePlayer } from "@/components/player/PlayerProvider";
 import { useTrackDetail } from "@/components/tracks/TrackDetailProvider";
@@ -25,74 +26,25 @@ type IconName =
   | "close"
   | "plus";
 
-function Icon({ name }: { name: IconName }) {
-  const paths: Record<IconName, ReactNode> = {
-    play: <path d="M7 4.5v15l13-7.5-13-7.5Z" fill="currentColor" stroke="none" />,
-    pause: (
-      <g fill="currentColor" stroke="none">
-        <rect x="6" y="4" width="4" height="16" rx="1" />
-        <rect x="14" y="4" width="4" height="16" rx="1" />
-      </g>
-    ),
-    prev: (
-      <g fill="currentColor" stroke="none">
-        <rect x="4" y="4" width="3.5" height="16" rx="1" />
-        <path d="M20 4.5v15L8 12l12-7.5Z" />
-      </g>
-    ),
-    next: (
-      <g fill="currentColor" stroke="none">
-        <rect x="16.5" y="4" width="3.5" height="16" rx="1" />
-        <path d="M4 4.5v15L16 12 4 4.5Z" />
-      </g>
-    ),
-    volume: (
-      <>
-        <path d="M4 9h4l5-4v14l-5-4H4V9Z" fill="currentColor" stroke="none" />
-        <path d="M16 8c2 2 2 6 0 8M19 5c3.5 3.5 3.5 10.5 0 14" />
-      </>
-    ),
-    mute: (
-      <>
-        <path d="M4 9h4l5-4v14l-5-4H4V9Z" fill="currentColor" stroke="none" />
-        <path d="m16 9 6 6m0-6-6 6" />
-      </>
-    ),
-    info: (
-      <>
-        <circle cx="12" cy="12" r="9" />
-        <path d="M12 11v6M12 7.5v.5" />
-      </>
-    ),
-    external: (
-      <>
-        <path d="M13 4h7v7M20 4l-9 9" />
-        <path d="M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6" />
-      </>
-    ),
-    shuffle: <path d="M16 3h5v5M4 20 20 4M21 16v5h-5M4 4l5 5m4 4 4 4" />,
-    repeat: <path d="m17 2 4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4m14-1v2a3 3 0 0 1-3 3H3" />,
-    queue: <><path d="M4 6h16M4 12h10M4 18h10" /><path d="m17 16 4 3-4 3z" fill="currentColor" stroke="none" /></>,
-    expand: <><path d="M8 3H3v5M16 3h5v5M3 16v5h5m13-5v5h-5" /><path d="m3 3 6 6m12-6-6 6M3 21l6-6m12 6-6-6" /></>,
-    close: <path d="m5 5 14 14M19 5 5 19" />,
-    plus: <path d="M12 5v14M5 12h14" />,
-  };
+const ICONS: Record<IconName, BootstrapIconName> = {
+  play: "play-fill",
+  pause: "pause-fill",
+  prev: "skip-start-fill",
+  next: "skip-end-fill",
+  volume: "volume-up-fill",
+  mute: "volume-mute-fill",
+  info: "music-note-beamed",
+  external: "box-arrow-up-right",
+  shuffle: "shuffle",
+  repeat: "repeat",
+  queue: "music-note-list",
+  expand: "arrows-fullscreen",
+  close: "x-lg",
+  plus: "plus-lg",
+};
 
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      className="icon"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      focusable="false"
-    >
-      {paths[name]}
-    </svg>
-  );
+function Icon({ name }: { name: IconName }) {
+  return <BootstrapIcon name={ICONS[name]} className="icon" />;
 }
 
 const STATUS_TEXT: Record<PlaybackStatus, string> = {

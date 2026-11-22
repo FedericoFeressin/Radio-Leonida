@@ -1,6 +1,7 @@
 "use client";
 
 import type { CSSProperties } from "react";
+import { BootstrapIcon } from "@/components/common/BootstrapIcon";
 import { ConfirmBadge } from "@/components/common/ConfirmBadge";
 import { Glyph } from "@/components/common/Glyph";
 import { usePlayer } from "@/components/player/PlayerProvider";
@@ -31,7 +32,9 @@ export function StationHero({ station, trackCount }: { station: Station; trackCo
         <div className="station-hero__text">
           <div className="station-hero__badges">
             <ConfirmBadge status={station.status} />
-            {station.frequency && <span className="frequency">{station.frequency} FM</span>}
+            {station.frequency && (
+              <span className="frequency"><BootstrapIcon name="broadcast-pin" /> {station.frequency} FM</span>
+            )}
             <span className="station-hero__count">
               {trackCount === 0
                 ? "Sin canciones publicadas"
@@ -41,7 +44,7 @@ export function StationHero({ station, trackCount }: { station: Station; trackCo
             </span>
           </div>
           <h1>{station.name}</h1>
-          <p className="station-hero__genre">{station.genre}</p>
+          <p className="station-hero__genre"><BootstrapIcon name="music-note-list" /> {station.genre}</p>
           <p className="station-hero__description">{station.description}</p>
 
           <div className="station-hero__hosts">
@@ -60,7 +63,7 @@ export function StationHero({ station, trackCount }: { station: Station; trackCo
                 className="button button--primary"
                 onClick={() => playStation(station.id)}
               >
-                ▶ Sintonizar emisora
+                <><BootstrapIcon name="play-fill" /> Sintonizar emisora</>
               </button>
             ) : (
               firstSource && (
@@ -70,7 +73,7 @@ export function StationHero({ station, trackCount }: { station: Station; trackCo
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  ↗ Buscar la primera canción
+                  <><BootstrapIcon name="box-arrow-up-right" /> Buscar la primera canción</>
                 </a>
               )
             )}
@@ -81,7 +84,7 @@ export function StationHero({ station, trackCount }: { station: Station; trackCo
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                ↗ Preview oficial
+                <><BootstrapIcon name="box-arrow-up-right" /> Preview oficial</>
               </a>
             )}
             <button
@@ -90,7 +93,8 @@ export function StationHero({ station, trackCount }: { station: Station; trackCo
               onClick={() => toggleStation(station.id)}
               aria-pressed={isFavorite}
             >
-              {isFavorite ? "★ Guardada" : "☆ Guardar emisora"}
+              <BootstrapIcon name={isFavorite ? "heart-fill" : "heart"} />
+              {isFavorite ? "Guardada" : "Guardar emisora"}
             </button>
           </div>
 
@@ -98,7 +102,7 @@ export function StationHero({ station, trackCount }: { station: Station; trackCo
             <p className="source-note">
               {statusLabel(station.status)} ·{" "}
               <a href={station.confirmedBy} target="_blank" rel="noopener noreferrer">
-                Ver fuente
+                Ver fuente <BootstrapIcon name="box-arrow-up-right" />
               </a>
             </p>
           )}

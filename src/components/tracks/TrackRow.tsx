@@ -1,8 +1,8 @@
 "use client";
 
 import type { CSSProperties } from "react";
+import { BootstrapIcon } from "@/components/common/BootstrapIcon";
 import { ConfirmBadge } from "@/components/common/ConfirmBadge";
-import { Glyph } from "@/components/common/Glyph";
 import { usePlayer } from "@/components/player/PlayerProvider";
 import { useTrackDetail } from "@/components/tracks/TrackDetailProvider";
 import { useFavorites } from "@/hooks/useFavorites";
@@ -38,7 +38,7 @@ export function TrackRow({
         onClick={() => (isCurrent ? toggle() : playTrack(track.id, track.stationId))}
         aria-label={isPlaying ? `Pausar ${track.title}` : `Reproducir ${track.title}`}
       >
-        <span aria-hidden="true">{isPlaying ? "❚❚" : "▶"}</span>
+        <BootstrapIcon name={isPlaying ? "pause-fill" : "play-fill"} className="track-row__action-icon" />
       </button>
 
       <button
@@ -49,13 +49,13 @@ export function TrackRow({
         aria-label={state.queue.includes(track.id) ? `${track.title} ya está en la cola` : `Agregar ${track.title} a la cola`}
         title={state.queue.includes(track.id) ? "Ya está en la cola" : "Agregar a la cola"}
       >
-        {state.queue.includes(track.id) ? "✓" : "+"}
+        <BootstrapIcon name={state.queue.includes(track.id) ? "check-lg" : "plus-lg"} />
       </button>
 
       {typeof index === "number" && <span className="track-row__index">{String(index + 1).padStart(2, "0")}</span>}
 
       <div className={`track-row__art track-art--${token}`} aria-hidden="true">
-        <Glyph name={station?.glyph ?? "wave"} />
+        <BootstrapIcon name="music-note-beamed" />
       </div>
 
       <div className="track-row__main">
@@ -70,7 +70,10 @@ export function TrackRow({
       </div>
 
       {showStation && (
-        <span className="track-row__station">{station?.name ?? "Sin emisora"}</span>
+        <span className="track-row__station">
+          <BootstrapIcon name="broadcast" />
+          {station?.name ?? "Sin emisora"}
+        </span>
       )}
 
       <div className="track-row__badge">
@@ -85,7 +88,7 @@ export function TrackRow({
         aria-pressed={isFavorite}
         title={isFavorite ? "Quitar de favoritos" : "Guardar en favoritos"}
       >
-        {isFavorite ? "★" : "☆"}
+        <BootstrapIcon name={isFavorite ? "heart-fill" : "heart"} />
       </button>
     </div>
   );
