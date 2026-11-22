@@ -217,6 +217,12 @@ try {
   const mobilePage = await mobile.newPage();
   await mobilePage.goto(BASE, { waitUntil: "networkidle" });
   await mobilePage.screenshot({ path: `${SHOTS}\\home-mobile.png`, fullPage: true });
+  check(
+    "icons: Bootstrap Icons loaded",
+    await mobilePage.locator(".player-bar .bi").first().evaluate((icon) =>
+      getComputedStyle(icon, "::before").fontFamily.includes("bootstrap-icons"),
+    ),
+  );
   await mobilePage.getByRole("button", { name: "Expandir reproductor" }).click();
   check("móvil: reproductor expandido", await mobilePage.locator(".player-expanded").isVisible());
   await mobilePage.keyboard.press("Escape");
@@ -225,8 +231,30 @@ try {
     () => document.documentElement.scrollWidth - window.innerWidth,
   );
   check("móvil: sin desbordamiento horizontal", overflow <= 2, `overflow=${overflow}px`);
+  await mobilePage.setViewportSize({ width: 320, height: 740 });
+  const narrowMobile = await mobilePage.evaluate(() => ({
+    overflow: document.documentElement.scrollWidth - window.innerWidth,
+    titleFits: (document.querySelector(".hero h1")?.scrollWidth ?? 0) <= window.innerWidth - 32,
+  }));
+  check("mobile 320px: no horizontal overflow", narrowMobile.overflow <= 2, `overflow=${narrowMobile.overflow}px`);
+  check("mobile 320px: hero title fits", narrowMobile.titleFits);
+  await mobilePage.setViewportSize({ width: 390, height: 844 });
   await mobilePage.goto(`${BASE}/emisoras`, { waitUntil: "networkidle" });
   await mobilePage.screenshot({ path: `${SHOTS}\\emisoras-mobile.png`, fullPage: true });
+  const stationsOverflow = await mobilePage.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth,
+  );
+  check("emisoras 390px: sin desbordamiento horizontal", stationsOverflow <= 2, `overflow=${stationsOverflow}px`);
+  await mobilePage.setViewportSize({ width: 320, height: 740 });
+  const narrowStationsOverflow = await mobilePage.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth,
+  );
+  check("emisoras 320px: sin desbordamiento horizontal", narrowStationsOverflow <= 2, `overflow=${narrowStationsOverflow}px`);
+  await mobilePage.goto(`${BASE}/biblioteca`, { waitUntil: "networkidle" });
+  const libraryOverflow = await mobilePage.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth,
+  );
+  check("biblioteca 320px: sin desbordamiento horizontal", libraryOverflow <= 2, `overflow=${libraryOverflow}px`);
 
   // ---------- Accesibilidad básica y consola ----------
   const unnamed = await page.evaluate(() =>
