@@ -1,7 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import { BootstrapIcon } from "@/components/common/BootstrapIcon";
+import { Glyph } from "@/components/common/Glyph";
 import { usePlayer } from "@/components/player/PlayerProvider";
 import { useFavorites } from "@/hooks/useFavorites";
 import { getPlayableSource, getStationTracks } from "@/lib/catalog";
@@ -31,10 +33,16 @@ export function HomeStationRow({
   };
 
   return (
-    <div className="station-card">
-      <article className={`ed-station ${isActive ? "is-active" : ""}`}>
+      <article
+        className={`station-card ed-station ${isActive ? "is-active" : ""}`}
+        style={{ "--accent": `var(--${station.accent})` } as CSSProperties}
+      >
         <span className="ed-station__num">
           {String(index + 1).padStart(2, "0")}
+        </span>
+
+        <span className="ed-station__glyph" aria-hidden="true">
+          <Glyph name={station.glyph} />
         </span>
 
         <div className="ed-station__body">
@@ -84,6 +92,5 @@ export function HomeStationRow({
           </Link>
         </div>
       </article>
-    </div>
   );
 }
