@@ -86,6 +86,17 @@ try {
     "emisoras: filtro Confirmadas = 7",
     await page.locator(".station-card").count() === 7,
   );
+  const hoverCard = page.locator(".station-card").first();
+  await sleep(450);
+  const cardTopBeforeHover = (await hoverCard.boundingBox())?.y ?? 0;
+  await hoverCard.hover();
+  await sleep(250);
+  const cardTopAfterHover = (await hoverCard.boundingBox())?.y ?? 0;
+  check(
+    "emisoras: hover resalta la tarjeta sin desplazarla",
+    Math.abs(cardTopAfterHover - cardTopBeforeHover) < 1,
+    `desplazamiento=${Math.abs(cardTopAfterHover - cardTopBeforeHover).toFixed(1)}px`,
+  );
   await page.screenshot({ path: `${SHOTS}\\emisoras-desktop.png`, fullPage: true });
 
   // ---------- Emisora reportada con fuente añadida ----------
@@ -216,6 +227,18 @@ try {
   });
   const mobilePage = await mobile.newPage();
   await mobilePage.goto(BASE, { waitUntil: "networkidle" });
+  const homeMenuToggle = mobilePage.getByRole("button", { name: "Abrir menú" });
+  await homeMenuToggle.click();
+  check(
+    "móvil: menú de portada se abre",
+    await mobilePage.getByRole("button", { name: "Cerrar menú" }).getAttribute("aria-expanded") === "true" &&
+      await mobilePage.locator("#home-mobile-nav a").first().isVisible(),
+  );
+  await mobilePage.getByRole("button", { name: "Cerrar menú" }).click();
+  check(
+    "móvil: menú de portada se cierra",
+    await mobilePage.getByRole("button", { name: "Abrir menú" }).getAttribute("aria-expanded") === "false",
+  );
   await mobilePage.screenshot({ path: `${SHOTS}\\home-mobile.png`, fullPage: true });
   check(
     "icons: Bootstrap Icons loaded",
@@ -239,6 +262,18 @@ try {
   check("mobile 320px: no horizontal overflow", narrowMobile.overflow <= 2, `overflow=${narrowMobile.overflow}px`);
   check("mobile 320px: hero title fits", narrowMobile.titleFits);
   await mobilePage.setViewportSize({ width: 390, height: 844 });
+  await mobilePage.goto(`${BASE}/emisoras`, { waitUntil: "networkidle" });
+  await mobilePage.getByRole("button", { name: "Abrir menú" }).click();
+  check(
+    "móvil: menú interior abre navegación",
+    await mobilePage.locator("#site-mobile-nav").getByRole("link", { name: "Biblioteca" }).isVisible(),
+  );
+  await mobilePage.locator("#site-mobile-nav").getByRole("link", { name: "Biblioteca" }).click();
+  await mobilePage.waitForURL("**/biblioteca");
+  check(
+    "móvil: navegación cierra el menú al cambiar de ruta",
+    await mobilePage.getByRole("button", { name: "Abrir menú" }).getAttribute("aria-expanded") === "false",
+  );
   await mobilePage.goto(`${BASE}/emisoras`, { waitUntil: "networkidle" });
   await mobilePage.screenshot({ path: `${SHOTS}\\emisoras-mobile.png`, fullPage: true });
   const stationsOverflow = await mobilePage.evaluate(
