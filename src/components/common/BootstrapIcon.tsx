@@ -9,6 +9,7 @@ export type BootstrapIconName =
   | "heart"
   | "heart-fill"
   | "house-fill"
+  | "list"
   | "mic-fill"
   | "music-note-beamed"
   | "music-note-list"

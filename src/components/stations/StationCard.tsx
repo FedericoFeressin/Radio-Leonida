@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "motion/react";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { BootstrapIcon } from "@/components/common/BootstrapIcon";
@@ -8,14 +7,12 @@ import { ConfirmBadge } from "@/components/common/ConfirmBadge";
 import { Glyph } from "@/components/common/Glyph";
 import { usePlayer } from "@/components/player/PlayerProvider";
 import { useFavorites } from "@/hooks/useFavorites";
-import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { getPlayableSource, getSources, getStationTracks } from "@/lib/catalog";
 import type { Station } from "@/lib/types";
 
 export function StationCard({ station }: { station: Station }) {
   const { state, playStation } = usePlayer();
   const { isStationFavorite, toggleStation } = useFavorites();
-  const reduced = useReducedMotion();
   const stationTracks = getStationTracks(station);
   const hasTracks = stationTracks.length > 0;
   const hasPlayable = stationTracks.some((track) => getPlayableSource(track));
@@ -24,12 +21,9 @@ export function StationCard({ station }: { station: Station }) {
   const isFavorite = isStationFavorite(station.id);
 
   return (
-    <motion.article
+    <article
       className={`station-card ${isActive ? "is-active" : ""}`}
       style={{ "--accent": `var(--${station.accent})` } as CSSProperties}
-      whileHover={reduced ? undefined : { y: -6 }}
-      whileTap={reduced ? undefined : { scale: 0.99 }}
-      transition={{ type: "spring", stiffness: 320, damping: 26 }}
     >
       <div className="station-card__glow" aria-hidden="true" />
       <div className="station-card__head">
@@ -109,6 +103,6 @@ export function StationCard({ station }: { station: Station }) {
             : "Sin canciones publicadas todavía."}
         </p>
       )}
-    </motion.article>
+    </article>
   );
 }

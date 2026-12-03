@@ -2,33 +2,43 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BootstrapIcon, type BootstrapIconName } from "@/components/common/BootstrapIcon";
-import { Glyph } from "@/components/common/Glyph";
+import { useState } from "react";
+import { BootstrapIcon } from "@/components/common/BootstrapIcon";
 
 const LINKS = [
-  { href: "/", label: "Inicio", icon: "house-fill" },
-  { href: "/emisoras", label: "Emisoras", icon: "broadcast" },
-  { href: "/biblioteca", label: "Biblioteca", icon: "collection-play" },
-  { href: "/favoritos", label: "Favoritos", icon: "heart-fill" },
-] satisfies { href: string; label: string; icon: BootstrapIconName }[];
+  { href: "/", label: "Inicio" },
+  { href: "/emisoras", label: "Emisoras" },
+  { href: "/biblioteca", label: "Biblioteca" },
+  { href: "/favoritos", label: "Favoritos" },
+];
 
 export function Header() {
   const pathname = usePathname();
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  // La home editorial y el laboratorio tienen su propia cabecera de revista.
+  if (pathname === "/" || pathname.startsWith("/lab/")) return null;
 
   return (
     <header className="site-header">
-      <Link href="/" className="brand" aria-label="Radio Leonida — inicio">
-        <span className="brand__mark">
-          <Glyph name="wave" />
+      <Link href="/" className="brand" aria-label="Vice City Radio — inicio">
+        <span className="brand__word">
+          VICE CITY<span className="brand__sub">RADIO LEONIDA</span>
         </span>
-        <span className="brand__text">
-          <strong>RADIO</strong>
-          <span>LEONIDA</span>
-        </span>
-        <span className="brand__onair">ON AIR</span>
       </Link>
 
-      <nav className="main-nav" aria-label="Navegación principal">
+      <button
+        type="button"
+        className="mobile-menu-toggle"
+        aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"}
+        aria-expanded={menuOpen}
+        aria-controls="site-mobile-nav"
+        onClick={() => setMenuOpen((open) => !open)}
+      >
+        <BootstrapIcon name={menuOpen ? "x-lg" : "list"} />
+      </button>
+
+      <nav id="site-mobile-nav" className={`main-nav ${menuOpen ? "is-open" : ""}`} aria-label="Navegación principal">
         {LINKS.map((link) => {
           const active =
             link.href === "/"
@@ -40,12 +50,15 @@ export function Header() {
               href={link.href}
               className={`nav-link ${active ? "is-active" : ""}`}
               aria-current={active ? "page" : undefined}
+              onClick={() => setMenuOpen(false)}
             >
-              <BootstrapIcon name={link.icon} /> {link.label}
+              {link.label}
             </Link>
           );
         })}
       </nav>
+
+      <span className="site-header__meta">VICE CITY · ED. 06</span>
     </header>
   );
 }

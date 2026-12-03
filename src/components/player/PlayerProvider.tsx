@@ -12,7 +12,7 @@ import {
   type Dispatch,
   type ReactNode,
 } from "react";
-import { PlayerBar } from "@/components/layout/PlayerBar";
+import { PlayerDock } from "@/components/layout/PlayerDock";
 import { getPlayableSource, getSources, getStation, getStationTracks, getTrack } from "@/lib/catalog";
 import { createEngine, type AudioEngine } from "@/lib/engines";
 import { readStorage, writeStorage } from "@/lib/storage";
@@ -471,7 +471,7 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
     <PlayerContext.Provider value={value}>
       <TrackDetailProvider>
         {children}
-        <PlayerBar stageRef={stageRef} />
+        <PlayerDock stageRef={stageRef} />
       </TrackDetailProvider>
     </PlayerContext.Provider>
   );

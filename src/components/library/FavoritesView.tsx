@@ -45,6 +45,16 @@ export function FavoritesView() {
       {tab === "tracks" &&
         (favoriteTracks.length > 0 ? (
           <div className="track-list">
+            <div className="track-list__head" aria-hidden="true">
+              <span className="head-play">▶</span>
+              <span className="head-queue">+</span>
+              <span className="head-index">#</span>
+              <span className="head-art">IMG</span>
+              <span className="head-main">TÍTULO / ARTISTA</span>
+              <span className="head-station">EMISORA</span>
+              <span className="head-status">ESTADO</span>
+              <span className="head-fav">FAV</span>
+            </div>
             {favoriteTracks.map((track, index) => (
               <TrackRow key={track.id} track={track} index={index} />
             ))}

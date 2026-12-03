@@ -45,7 +45,11 @@ export function NowPlaying() {
   const progress = state.duration > 0 ? (state.position / state.duration) * 100 : 0;
 
   return (
-    <section className="now-playing" style={{ "--accent": `var(--${track.artwork?.token ?? "pink"})` } as CSSProperties}>
+    <section
+      key={track.id}
+      className="now-playing"
+      style={{ "--accent": `var(--${track.artwork?.token ?? "pink"})` } as CSSProperties}
+    >
       <div className="now-playing__art" aria-hidden="true">
         <Glyph name={station?.glyph ?? "wave"} />
       </div>

@@ -390,6 +390,7 @@ export function PlayerBar({
           </div>
 
           <div className="player-right">
+            <span className="vu-meter" aria-hidden="true"><i /><i /><i /><i /><i /></span>
             <span
               className={`playback-status playback-status--${state.playback}`}
               aria-live="polite"
