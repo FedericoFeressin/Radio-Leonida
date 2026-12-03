@@ -6,7 +6,7 @@ App web de radio musical inspirada en Grand Theft Auto VI. Catálogo verificado,
 
 - **Etapa 1 — Investigación:** completada en [`docs/01-investigacion.md`](docs/01-investigacion.md).
 - **Etapas 2/3 — Propuesta y arquitectura:** en [`docs/02-propuesta-arquitectura.md`](docs/02-propuesta-arquitectura.md).
-- **Etapas 4/5 — Desarrollo y pruebas:** implementadas. Verificación: typecheck y build correctos; 40/40 comprobaciones en navegador, incluida reproducción individual sin poblar la cola, cola, historial, modos de reproducción, atajo de teclado, reproductor expandido móvil, páginas a 320 px e iconos Bootstrap cargados. Sin errores de consola.
+- **Etapas 4/5 — Desarrollo y pruebas:** implementadas. Verificación: typecheck y build correctos; 45/45 comprobaciones en navegador, incluida navegación móvil con menú desplegable, tarjetas de emisora sin desplazamiento al pasar el cursor, reproducción individual sin poblar la cola, cola, historial, reproductor expandido móvil y páginas a 320 px. Sin errores de consola.
 
 ## Ejecutar
 
@@ -26,7 +26,7 @@ npm run start       # servir el build
 Verificación:
 
 ```bash
-node scripts/browser-check.mjs      # 40 comprobaciones en Edge/Chromium (requiere build previo)
+node scripts/browser-check.mjs      # 45 comprobaciones en Edge/Chromium (requiere build previo)
 npm run import:youtube -- --scope=all --offset=0 --limit=100  # busca fuentes en todo el catálogo
 node scripts/check-embeddable.mjs   # comprueba qué vídeos permiten embebido
 node scripts/expand-catalog.mjs     # siembra emisoras de prensa; idempotente
@@ -45,6 +45,10 @@ El workflow `.github/workflows/deploy-pages.yml` exporta la app como archivos es
 ## Stack
 
 Next.js (App Router) · TypeScript strict · Tailwind CSS 4 · Motion · Bootstrap Icons · React Context + `useReducer`. Sin backend.
+
+## Dirección visual
+
+La interfaz toma la identidad de Vice City: noche azul-violeta, neón magenta y cian, reflejos naranja y una escena original con palmeras, skyline, antena y costa. Las tarjetas de emisora usan una jerarquía de dial con acentos por frecuencia y hover sin desplazamiento. Space Grotesk e IBM Plex Mono construyen la señalética y los datos; Bootstrap Icons se usa en navegación y controles. En móvil, la navegación se abre en un menú compacto. Las transiciones de botones, emisoras, canciones y paneles respetan `prefers-reduced-motion`. La referencia visual fue la galería oficial de [Grand Theft Auto VI](https://www.rockstargames.com/VI/media), sin reutilizar su arte promocional.
 
 ## Estructura
 

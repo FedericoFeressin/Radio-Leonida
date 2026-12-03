@@ -192,19 +192,19 @@ Acciones: `PLAY_STATION`, `PLAY_TRACK`, `PLAY_QUEUE_TRACK`, `ADD_TO_QUEUE`, `REM
 
 ---
 
-## 6. Sistema visual (skill "Vice City Retro Futurism")
+## 6. Sistema visual Vice City / GTA VI
 
-Tokens en `globals.css` y espejo en `tailwind.config.ts`:
+Tokens aplicados en `globals.css` y sobrescrituras temáticas en `vice-city.css`:
 
 | Token | Valor | Uso |
 |---|---|---|
-| `--pink` / `--coral` / `--orange` | `#FF4FA3` / `#FF784B` / `#FFB45E` | Acentos, degradados |
-| `--cyan` / `--violet` | `#42D9E8` / `#8062E9` | Énfasis, glows |
-| `--bg` / `--surface` / `--text` | `#10101B` / `#1C1B2B` / `#F8F3F5` | Fondo, tarjetas, texto |
+| `--pink` / `--coral` / `--orange` | `#FF4FA3` / `#FF6E77` / `#FFB45E` | Neón, alertas y reflejos |
+| `--cyan` / `--violet` | `#42D9E8` / `#A07BFF` | Señal y luces de Vice City |
+| `--bg` / `--panel` / `--text` | `#080914` / `#101225` / `#F8F5FF` | Noche, superficies, texto |
 | `--radius-card` | 26px | Tarjetas (rango 20–30px) |
 | `--radius-pill` | 999px | Botones |
 
-**Identidad propia:** marca tipográfica "RADIO LEONIDA" + glyphs originales por emisora (formas SVG simples: onda, sol, palmera, rayo), grid de horizonte 80s en CSS, scanlines muy sutiles y glow controlado. **No** se copian los logos oficiales ni se usan carátulas comerciales: se usan degradados originales por pista. Si querés los logos oficiales, se evaluan por separado con su advertencia de licencia.
+**Identidad visual:** Vice City nocturna, con marca Radio Leonida, neón magenta y cian, reflejos naranjas y una escena SVG original con sol, palmeras, skyline, antena, costa y automóvil. Space Grotesk e IBM Plex Mono definen titulares y señalética. Bootstrap Icons acompaña navegación y controles. La referencia es la galería oficial de [GTA VI](https://www.rockstargames.com/VI/media); no se reutiliza su arte promocional.
 
 **Accesibilidad:** `lang="es"`, un solo `h1`, foco visible, targets ≥44px, contraste AA (el rosa sobre fondo oscuro se usa solo en texto grande o con superficie intermedia), `aria-live="polite"` para cambios de pista y errores, `prefers-reduced-motion` desactiva animaciones, navegación completa por teclado.
 
@@ -216,10 +216,10 @@ Tokens en `globals.css` y espejo en `tailwind.config.ts`:
 
 | Etapa | Entregable | Verificación |
 |---|---|---|
-| 2 — Planificación | Este documento + `README.md` + `package.json` + tipos y catálogo seeds | `tsc --noEmit` sin errores |
-| 3 — Diseño | Tokens, layout, Header, PlayerBar, StationCard, TrackRow (con datos reales) | Vista en móvil/tablet/escritorio; contraste AA |
-| 4 — Desarrollo | Motor YouTube + fallback, rutas, búsqueda, filtros, favoritos, modal | Reproducir/pausar/siguiente/volumen; persistencia tras recargar |
-| 5 — Pruebas | `npm run build`, Lighthouse, axe, pruebas manuales de teclado | Sin errores de consola; CWV en verde |
+| 2 — Planificación | Arquitectura, README, tipos y catálogo | Completada |
+| 3 — Diseño | Sistema Vice City en todas las rutas y reproductores | Responsive verificado a 320, 390 y 1440 px |
+| 4 — Desarrollo | Reproducción, rutas, búsqueda, filtros, favoritos, cola y reproductor expandido | Typecheck y build correctos |
+| 5 — Pruebas | Comprobaciones Edge/Chromium del sitio | 45/45 + 40/40; sin errores de consola |
 
 ---
 
@@ -254,7 +254,29 @@ Verificaciones ejecutadas:
 |---|---|
 | `npm run typecheck` | Correcto |
 | `npm run build` | Correcto; rutas estáticas y dinámicas generadas |
-| `node scripts/browser-check.mjs` | 34/34 comprobaciones correctas; incluye reproducción individual sin poblar la cola, cola, recientes, aleatorio, repetición, atajo N, reproductor expandido móvil, volumen, biblioteca, favoritos, responsive y consola |
+| `node scripts/browser-check.mjs` | 44/44 comprobaciones correctas; incluye reproducción individual sin poblar la cola, cola, recientes, aleatorio, repetición, atajo N, reproductor expandido móvil, volumen, biblioteca, favoritos, menú móvil, responsive y consola |
 | Emisoras con movimiento reducido | 23 tarjetas visibles, opacidad 1 y cero errores de consola |
 
 Capturas de navegador: `C:\Users\fedef\AppData\Local\Temp\opencode\radio-shots`.
+
+## Identidad Vice City / GTA VI (2026-12-03)
+
+La dirección visual de la aplicación sigue la radio nocturna de Vice City y la costa de Leonida:
+
+- Fondo azul-violeta `#080914`, superficies índigo, magenta neón `#FF4FA3`, cian `#42D9E8` y reflejos naranja `#FFB45E`.
+- Space Grotesk para titulares y controles; IBM Plex Mono para frecuencias, estados y metadatos.
+- Una ilustración SVG original combina sol de atardecer, palmeras, skyline, antena, agua y automóvil. No se reutilizan imágenes promocionales de Rockstar.
+- Home, emisoras, fichas, biblioteca, favoritos, filtros, modales, cola, reproductor fijo y reproductor expandido comparten la misma piel oscura y neón.
+- Bootstrap Icons acompaña la navegación, las emisoras, las canciones y los controles del reproductor.
+- La navegación móvil usa un menú plegable con etiquetas accesibles; las transiciones y animaciones de tarjetas, botones, cola y reproductor respetan `prefers-reduced-motion`.
+- Las tarjetas de emisora ordenan dial, icono, frecuencia, estado, género, anfitriones y acciones; el hover resalta el acento sin mover el bloque.
+- `/lab/editorial` queda como ruta de prueba técnica; su estilo también usa la paleta de Vice City.
+
+Verificación del rediseño:
+
+| Comando | Resultado |
+|---|---|
+| `npm run typecheck` | Correcto |
+| `npm run build` | Correcto; 31 páginas estáticas |
+| `node scripts/browser-check.mjs` | 45/45 comprobaciones correctas, incluidas apertura, cierre y navegación desde el menú móvil y hover estable de tarjetas |
+| `node scripts/lab-check.mjs` | 40/40 comprobaciones correctas; incluye home Vice City, iconos Bootstrap, reproductor nocturno, vídeo ≥200×200, contraste de navegación y responsive para home y rutas interiores a 1440/390/320 px |
